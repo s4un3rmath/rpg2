@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e12">
+  <title>Arquivo de Personagem — Carta de Vitral · Ordem Paranormal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-gold"></div>
+
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+  
+  </header>
+
+  <main>
+    <section class="intro">
+ 
+    </section>
+
+    <section class="stage" aria-label="Carta interativa do personagem">
+      <div class="card-scene" id="cardScene">
+        <article class="character-card" id="characterCard">
+
+          <!-- FRENTE -->
+          <section class="card-face card-front" aria-label="Frente da carta: arte do personagem">
+            <div class="front-frame">
+              <img src="assets/vitral-personagem.webp" alt="Arte de vitral de um anjo com asas e túnica branca"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+              <div class="img-fallback">
+                <span>✦</span>
+              </div>
+
+              <div class="front-caption">
+                <strong id="frontName">Nome do personagem</strong>
+                <small id="frontVirtue">Coragem</small>
+              </div>
+            </div>
+            <button class="flip-hotspot" id="flipToBack" aria-label="Virar a carta"></button>
+          </section>
+
+          <!-- VERSO -->
+          <section class="card-face card-back" aria-label="Verso da carta: informações do personagem">
+            <div class="back-inner">
+              <div class="back-heading">
+                <div>
+                  <p class="eyebrow">REGISTRO PESSOAL · 001</p>
+                  <input id="characterName" class="name-input" value="Nome do personagem" maxlength="36" placeholder="Nome do personagem">
+                </div>
+                <div class="seal">✦</div>
+              </div>
+
+              <div class="virtue-block">
+                <label for="virtue">VIRTUDE</label>
+                <select id="virtue">
+                  <option value="Coragem">Coragem</option>
+                  <option value="Compaixão">Compaixão</option>
+                  <option value="gentileza">gentileza</option>
+                  <option value="flexibilidade">flexibilidade</option>
+                  <option value="doçura">doçura</option>
+                  <option value="leveza">leveza</option>
+                  <option value="Humildade">Humildade</option>
+                  <option value="Paciência">Paciência</option>
+                  <option value="desapego">desapego</option>
+                  <option value="integridade">integridade</option>
+                  <option value="benevolencia">benevolencia</option>
+                  <option value="contentamento">contentamento</option>
+                  <option value="tolerancia">tolerancia</option>
+                  <option value="amor">amor</option>
+                  <option value="paz">paz</option>
+                  <option value="felicidade">felicidade</option>
+                  <option value="pureza">pureza</option>
+                  <option value="perdão">perdão</option>
+                  <option value="verdade">verdade</option>
+                  <option value="cooperação">cooperação</option>
+                  <option value="gratidão">gratidão</option>
+                  <option value="simplicidade">simplicidade</option>
+                  <option value="generosidade">generosidade</option>
+                  <option value="autoconfiança">autoconfiança</option>
+                  <option value="honestidade">honestidade</option>
+                  <option value="autorespeito">autorespeito</option>
+                  <option value="introspecção">introspecção</option>
+                </select>
+              </div>
+
+              <div class="attributes-section">
+                <div class="section-title"><span>01</span> ATRIBUTOS <i></i></div>
+                <div class="attributes-grid">
+                  <div class="attribute"><label for="agi">AGI</label><input id="agi" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="for">FOR</label><input id="for" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="int">INT</label><input id="int" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="pre">PRE</label><input id="pre" type="number" min="0" value="1"></div>
+                  <div class="attribute attribute-special"><label for="fiel">FIEL</label><input id="fiel" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="vig">VIG</label><input id="vig" type="number" min="0" value="1"></div>
+                </div>
+              </div>
+
+              <div class="power-section">
+                <div class="section-title"><span>02</span> PODRE <i></i></div>
+                <label for="powerName">NOME DO PODRE</label>
+                <input id="powerName" class="text-input" value="Nome do podre" maxlength="45">
+                <label for="powerDescription">DESCRIÇÃO</label>
+                <textarea id="powerDescription" rows="3" placeholder="Descreva aqui como seu podre funciona..."></textarea>
+              </div>
+
+              <nav class="card-actions" aria-label="Seções da ficha">
+                <button class="section-button" data-section="pericias"><span>✧</span> PERÍCIAS <b>↗</b></button>
+                <button class="section-button" data-section="status"><span>◇</span> STATUS <b>↗</b></button>
+                <button class="section-button" data-section="inventario"><span>▤</span> INVENTÁRIO <b>↗</b></button>
+              </nav>
+
+              <p class="back-footer">ARQUIVO PESSOAL · AS INFORMAÇÕES PODEM SER EDITADAS</p>
+              <button class="return-button" id="flipToFront">← VOLTAR AO VITRAL</button>
+            </div>
+          </section>
+        </article>
+      </div>
+      <p class="stage-hint"><span>✦</span> A carta permanece suspensa no espaço. Gire-a para conhecer seu portador.</p>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL PERÍCIAS ===================== -->
+  <div class="modal-overlay" id="modal-pericias" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-labelledby="title-pericias">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">SEÇÃO · 03</p>
+          <h3 id="title-pericias">Perícias</h3>
+        </div>
+        <button class="modal-close" data-close="pericias" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal-body">
+   
+        <div class="skill-list" id="skillList"></div>
+        <button class="add-btn" id="addSkill">+ Nova perícia</button>
+      </div>
+      <footer class="modal-footer">
+        <button class="primary-btn" id="saveSkills">Salvar perícias</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL STATUS ===================== -->
+  <div class="modal-overlay" id="modal-status" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-labelledby="title-status">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">SEÇÃO · 04</p>
+          <h3 id="title-status">Status</h3>
+        </div>
+        <button class="modal-close" data-close="status" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-desc">Valores atuais do agente</p>
+
+        <div class="status-grid status-grid-3">
+          <div class="status-card">
+            <label>Vida (PV)</label>
+            <div class="status-row">
+              <input type="number" id="hpCurrent" min="0" value="12">
+              <span>/</span>
+              <input type="number" id="hpMax" min="1" value="12">
+            </div>
+          </div>
+          <div class="status-card">
+            <label>Sanidade (SAN)</label>
+            <div class="status-row">
+              <input type="number" id="sanCurrent" min="0" value="12">
+              <span>/</span>
+              <input type="number" id="sanMax" min="1" value="12">
+            </div>
+          </div>
+          <div class="status-card">
+            <label>Esforço (PE)</label>
+            <div class="status-row">
+              <input type="number" id="peCurrent" min="0" value="6">
+              <span>/</span>
+              <input type="number" id="peMax" min="0" value="6">
+            </div>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <label>Defesa</label>
+          <input type="number" id="hpCurrent" min="0" value="12">
+              <span>/</span>
+              <input type="number" id="hpMax" min="1" value="12">
+          </div>
+          <div class="status-card">
+            <label>NEX (%)</label>
+            <input type="number" id="nex" min="0" max="99" value="5">
+          </div>
+          <div class="status-card">
+            <label>Deslocamento</label>
+            <input type="text" id="movement" value="9m" maxlength="10">
+          </div>
+          <div class="status-card">
+            <label>PE por Turno</label>
+            <input type="number" id="pePerTurn" min="0" value="1">
+          </div>
+        </div>
+
+        <div class="status-block">
+          <label>Proficiências</label>
+          <textarea id="proficiencies" rows="2" placeholder="Ex: Armas simples, Armas leves, Proteção leve..."></textarea>
+        </div>
+
+        <div class="status-block">
+          <label>Resistências</label>
+          <textarea id="resistances" rows="2" placeholder="Ex: Sangue 2, Conhecimento 1..."></textarea>
+        </div>
+
+        <div class="status-block">
+          <label>Proteção (itens equipados)</label>
+          <div class="protection-list" id="protectionList"></div>
+          <div class="protection-add">
+            <input type="text" id="newProtectionName" placeholder="Nome do item de proteção..." maxlength="40">
+            <input type="number" id="newProtectionValue" placeholder="+" min="0" value="1" style="width:70px">
+            <button class="add-btn-inline" id="addProtection">+ Equipar</button>
+          </div>
+          <p class="protection-total">Proteção total: <strong id="protectionTotal">0</strong></p>
+        </div>
+
+        <div class="status-block">
+          <label>Anotações / Condições</label>
+          <textarea id="conditionNotes" rows="2" placeholder="Condições atuais, anotações de combate..."></textarea>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="primary-btn" id="saveStatus">Salvar status</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL INVENTÁRIO ===================== -->
+  <div class="modal-overlay" id="modal-inventario" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-labelledby="title-inventario">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">SEÇÃO · 05</p>
+          <h3 id="title-inventario">Inventário</h3>
+        </div>
+        <button class="modal-close" data-close="inventario" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-desc">Itens divididos por categoria.</p>
+
+        <div class="inv-tabs" id="invTabs">
+          <button class="inv-tab active" data-cat="geral">Geral</button>
+          <button class="inv-tab" data-cat="armas">Armas</button>
+          <button class="inv-tab" data-cat="armadura">Armadura</button>
+          <button class="inv-tab" data-cat="paranormal">Paranormal</button>
+        </div>
+
+        <div class="inventory-toolbar">
+          <input type="text" id="newItemName" placeholder="Nome do item.." maxlength="40">
+          <button class="add-btn" id="addItem">+ Adicionar nesta categoria</button>
+        </div>
+
+        <div class="inventory-list" id="inventoryList"></div>
+      </div>
+      <footer class="modal-footer">
+        <button class="primary-btn" id="saveInventory">Salvar inventário</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
